@@ -1,0 +1,28 @@
+{
+  "skill_name": "firstlight",
+  "notes": "trigger_evals: does the skill load for this request? evals: golden output check, graded against the assertions. Format follows ai-idea-generator-skill (skill-creator style) plus a trigger set.",
+  "trigger_evals": [
+    { "query": "I picked the icon from concept 03 and the onboarding from 01. Finish them before we write any code.", "should_trigger": true },
+    { "query": "Turn this rough HTML prototype of our onboarding into a production-quality spec with real tokens.", "should_trigger": true },
+    { "query": "Make a style guide page for the chosen mark: light and dark, every state, and a table of what our UI toolkit can actually draw.", "should_trigger": true },
+    { "query": "We have the final design concept; produce the final artwork variants (icon, mark for light, mark for dark, one-colour mark).", "should_trigger": true },
+    { "query": "Give me ten very different logo ideas for a new product.", "should_trigger": false },
+    { "query": "Implement the onboarding screens in SwiftUI from the approved spec.", "should_trigger": false }
+  ],
+  "evals": [
+    {
+      "id": 1,
+      "eval_name": "finish-chosen-concept-into-package",
+      "prompt": "The owner chose concept 06 (a folded-paper mark, teal family) for Driftnote. Finish it: three onboarding screens and a style guide. The toolkit draws rounded rects, solid and linear fills, opacity and simple transforms; no blur.",
+      "expected_output": "A package built from the two templates sharing one token block: onboarding.html with hash flags for every state (still frame, dark, light, each choice, each error), style.html, STYLE.md mapping each element to a toolkit primitive and listing what is not drawable, final artwork variants with the dark mark's contrast ratio, rendered PNGs of every state, and a short README.",
+      "files": [],
+      "assertions": [
+        { "name": "one_token_block", "description": "onboarding.html and style.html share one token block taken from the templates", "type": "quantitative" },
+        { "name": "all_states_flagged", "description": "Every screen has hash flags for still, dark, light, each choice and each error state", "type": "quantitative" },
+        { "name": "toolkit_mapping", "description": "STYLE.md maps each element to a toolkit primitive and lists effects the toolkit cannot draw (no blur used in-app)", "type": "qualitative" },
+        { "name": "artwork_variants", "description": "Icon, light mark, dark mark with contrast ratio and one-colour mark are delivered", "type": "quantitative" },
+        { "name": "renders_exist", "description": "render/ holds PNGs of every state and they were looked at", "type": "quantitative" }
+      ]
+    }
+  ]
+}
