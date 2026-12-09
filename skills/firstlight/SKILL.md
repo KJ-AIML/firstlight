@@ -1,6 +1,6 @@
 ---
 name: firstlight
-description: Use when an owner has picked a design concept (an icon, a mark, an onboarding or other screens) and wants it finished before any code is written: every screen and state in light and dark, a style guide with real tokens, a table mapping each element to what the implementation toolkit can draw, and final artwork variants. Also use when a rough HTML prototype must become a production-quality spec.
+description: "Use when an owner has picked a design concept (an icon, a mark, an onboarding or other screens) and wants it finished before any code is written: every screen and state in light and dark, a style guide with real tokens, a table mapping each element to what the implementation toolkit can draw, and final artwork variants. Also use when a rough HTML prototype must become a production-quality spec."
 ---
 
 # Firstlight: a design system and a first-run onboarding from one token block
